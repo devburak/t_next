@@ -5,10 +5,19 @@ import { IconButton } from '@mui/material';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import XIcon from '@mui/icons-material/X';
 import InstagramIcon from '@mui/icons-material/Instagram';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import YouTubeIcon from '@mui/icons-material/YouTube';
 import { useRouter } from 'next/router';
 
-import { SITE_NAME } from '../../lib/pageMetadata.mjs';
+import { SITE_NAME, SITE_SOCIAL_LINKS } from '../../lib/pageMetadata.mjs';
+
+const socialIcons = {
+    Facebook: FacebookIcon,
+    X: XIcon,
+    Instagram: InstagramIcon,
+    LinkedIn: LinkedInIcon,
+    YouTube: YouTubeIcon,
+};
 
 function Header({ homeHeading = false }) {
     const router = useRouter();
@@ -45,26 +54,23 @@ function Header({ homeHeading = false }) {
                 </div>
 
                 <div className="socialIcons">
-                    <a href="https://www.facebook.com/tmmob1954/" target="_blank" rel="noopener noreferrer">
-                        <IconButton aria-label="Facebook" color="inherit" size='small'>
-                            <FacebookIcon />
-                        </IconButton>
-                    </a>
-                    <a href="https://x.com/tmmob1954" target="_blank" rel="noopener noreferrer">
-                        <IconButton aria-label="X" color="inherit"  size='small'>
-                            <XIcon />
-                        </IconButton>
-                    </a>
-                    <a href="https://www.instagram.com/tmmob1954/" target="_blank" rel="noopener noreferrer">
-                        <IconButton aria-label="Instagram" color="inherit"  size='small'>
-                            <InstagramIcon />
-                        </IconButton>
-                    </a>
-                    <a href="https://www.youtube.com/channel/UCcueF3RXjWfm0koMg1OnAXQ" target="_blank" rel="noopener noreferrer">
-                        <IconButton aria-label="YouTube" color="inherit" size='small'>
-                            <YouTubeIcon />
-                        </IconButton>
-                    </a>
+                    {Object.entries(SITE_SOCIAL_LINKS).map(([label, href]) => {
+                        const Icon = socialIcons[label];
+                        return (
+                            <IconButton
+                                key={label}
+                                component="a"
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={label}
+                                color="inherit"
+                                size="small"
+                            >
+                                <Icon />
+                            </IconButton>
+                        );
+                    })}
                 </div>
             </div>
         </div>
